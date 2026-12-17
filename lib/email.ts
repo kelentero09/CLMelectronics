@@ -21,11 +21,13 @@ type SmtpConfig = { host: string; port: number; secure: boolean; user: string; p
 
 function sanitizeSmtpPass(raw: string | undefined): string | undefined {
   if (!raw) return undefined;
-  // dotenv keeps an inline comment as part of the value: "abcd efgh # comment"
-  const v = raw.split("#")[0]!.trim();
+  // Strip an unquoted inline comment ("abcd efgh # comment"). Only " #" counts,
+  // so a real password containing "#" is kept intact.
+  const v = raw.replace(/\s+#.*$/, "").trim();
   // Gmail app passwords are shown as "abcd efgh ijkl mnop"; SMTP wants them without spaces.
   const noSpaces = v.replace(/\s+/g, "");
-  if (!noSpaces || /^(abcd|your-|placeholder)/i.test(noSpaces)) return undefined;
+  // Placeholders from .env.example only; don't reject real passwords by prefix.
+  if (!noSpaces || /^(app-password|abcdefghijklmnop|your-.*|placeholder)$/i.test(noSpaces)) return undefined;
   return noSpaces;
 }
 

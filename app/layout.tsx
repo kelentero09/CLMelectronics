@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { getSiteUrl } from "@/lib/site-url";
 
 // Self-hosted at build time: no external font request, no layout shift.
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
@@ -9,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 // Icons and the Open Graph image come from the file conventions:
 // app/icon.png, app/apple-icon.png, app/opengraph-image.jpg
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "CLM Electronics Engineering Services | Semiconductor & Manufacturing Solutions",
     template: "%s | CLM Electronics Engineering Services",

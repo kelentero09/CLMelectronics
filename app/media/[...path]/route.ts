@@ -8,7 +8,12 @@ import { isValidMediaKey } from "@/lib/storage";
  */
 export async function GET(request: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const { path } = await params;
-  const key = path.map((p) => decodeURIComponent(p)).join("/");
+  let key: string;
+  try {
+    key = path.map((p) => decodeURIComponent(p)).join("/");
+  } catch {
+    return new Response("Not found", { status: 404 }); // malformed % escape
+  }
   if (!isValidMediaKey(key)) return new Response("Not found", { status: 404 });
 
   const etag = `"${key.length.toString(36)}-${encodeURIComponent(key).slice(-40)}"`;

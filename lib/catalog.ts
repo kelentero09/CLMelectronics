@@ -54,6 +54,14 @@ export const CONDITION_LABELS: Record<string, string> = {
 
 export const PAGE_SIZE = 12;
 export const ADMIN_PAGE_SIZE = 15;
-export const MAX_IMAGES_PER_PRODUCT = 10;
+export const MAX_IMAGES_PER_PRODUCT = 5;
+/**
+ * Stored image size. Uploaded images are served as stored (no on-the-fly
+ * resizing), and the product gallery shows them up to ~720 CSS px wide, so
+ * 1200px keeps them sharp on high-DPI (retina) screens.
+ */
+export const IMAGE_MAX_DIMENSION = 1200;
+/** WebP quality (0-100). 75 is visually lossless for product photos at a fraction of the size. */
+export const IMAGE_WEBP_QUALITY = 75;
 export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
 export const ALLOWED_IMAGE_MIME_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];

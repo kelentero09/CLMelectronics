@@ -45,11 +45,18 @@ For local development the same names go in `.env` (see `.env.example`).
 
 ## 3. Deploy
 
-Set `vars.NEXT_PUBLIC_SITE_URL` in wrangler.jsonc to the public URL, then:
+Set the public URL in **both** `.env.production` and `vars.NEXT_PUBLIC_SITE_URL` in wrangler.jsonc.
+`NEXT_PUBLIC_*` values are baked in at build time, so `.env.production` is what the build uses;
+without it the build would pick up `http://localhost:3000` from `.env`. Then:
 
 ```bash
+pnpm db:migrate      # apply any new migrations/*.sql to the real database first
 pnpm deploy          # opennextjs-cloudflare build + deploy
 ```
+
+> **Secrets and `.env`:** the build copies every value in `.env` / `.env.production` into the
+> Worker bundle (Worker secrets still take priority at runtime). Keep only what local
+> development needs in `.env`, and remove old values (e.g. Supabase keys) before deploying.
 
 `pnpm preview` runs the production build locally in the Workers runtime first.
 The build reads the real D1 data, so be logged in (`pnpm wrangler login`).
@@ -74,7 +81,7 @@ The build reads the real D1 data, so be logged in (`pnpm wrangler login`).
 
 - Remove the Supabase values from `.env` and delete the Supabase project when you're ready.
 - Optional: add a custom domain (Workers → clmelectronics → Settings → Domains), then
-  update `NEXT_PUBLIC_SITE_URL` and redeploy.
+  update `NEXT_PUBLIC_SITE_URL` in `.env.production` and wrangler.jsonc, and redeploy.
 
 ---
 

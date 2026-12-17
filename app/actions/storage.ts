@@ -43,10 +43,9 @@ export async function getStorageStats(): Promise<{ ok: true; data: StorageStats 
     await requireAdmin();
 
     // Get row counts for key tables
-    const [inquiryCounts, productCounts, imageCounts] = await Promise.all([
+    const [inquiryCounts, productCounts] = await Promise.all([
       prisma.inquiry.groupBy({ by: ["status"], _count: true }),
       prisma.product.count({ where: { published: true } }),
-      prisma.productImage.count(),
     ]);
 
     // Get table row counts

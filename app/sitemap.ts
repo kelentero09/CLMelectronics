@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
+import { getSiteUrl } from "@/lib/site-url";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const BASE = getSiteUrl();
 
 // Regenerate at most once per hour — sitemap hits the DB, no need for realtime.
 export const revalidate = 3600;

@@ -216,7 +216,7 @@ model SiteContent {
 // Board repair capability records (managed in /admin/repairs, shown on
 // /board-repair). `key` is the stable seed key (e.g. "da-01"); new admin
 // entries get a generated key. Images are WebP — either local /public paths
-// or /media/... URLs served from the R2 bucket (see app/media).
+// or /media/... URLs served from D1 (see app/media).
 model BoardRepair {
   id               String   @id @default(cuid())
   key              String   @unique
@@ -238,7 +238,7 @@ model BoardRepair {
 
 // Uploaded images (product photos, board-repair photos), stored in D1 itself
 // and served by app/media/[...path]/route.ts at /media/<key>. Uploads are
-// resized to ~600px WebP first, so files are small (D1 max row size: 2 MB).
+// resized and converted to WebP first (lib/catalog.ts), so files are small (D1 max row size: 2 MB).
 model MediaFile {
   key         String   @id
   contentType String
@@ -247,4 +247,16 @@ model MediaFile {
   createdAt   DateTime @default(now())
 
   @@map("media_files")
+}
+
+// Rate-limit counters (lib/rate-limit.ts). One row per bucket + identifier +
+// time window; expired rows are deleted by the limiter itself.
+// expiresAt is a Unix timestamp in seconds.
+model RateLimit {
+  key       String @id
+  count     Int    @default(0)
+  expiresAt Int
+
+  @@index([expiresAt])
+  @@map("rate_limits")
 }

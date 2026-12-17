@@ -15,6 +15,7 @@ import { DownloadSpecSheet } from "@/components/storefront/product-detail/downlo
 import { Specifications } from "@/components/storefront/product-detail/specifications";
 import { jsonLdString } from "@/lib/json-ld";
 import { Breadcrumbs } from "@/components/storefront/blocks";
+import { getSiteUrl } from "@/lib/site-url";
 
 // ISR: detail pages are cached for 5 minutes and pre-rendered at build
 // time; admin edits revalidate them, so repeat visits skip the database.
@@ -94,7 +95,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   if (!product) notFound();
 
   const specs = (Array.isArray(product.specifications) ? product.specifications : []) as Spec[];
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",

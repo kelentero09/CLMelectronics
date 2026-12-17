@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import {
   Package,
   FolderTree,
@@ -13,12 +12,6 @@ import {
   ChevronDown,
   ChevronRight,
   CheckCircle2,
-  Image,
-  Search,
-  Eye,
-  EyeOff,
-  Trash2,
-  ArrowUpDown,
   Pencil,
 } from "lucide-react";
 
@@ -105,7 +98,7 @@ const sections: Section[] = [
       {
         title: "Step 10: Upload Images",
         details:
-          'Click the image upload area or drag and drop. Accepted formats: JPEG, PNG, WebP, AVIF. Max 5 MB per image, up to 8 images total. Images are converted to WebP automatically.',
+          'Click the image upload area or drag and drop. Accepted formats: JPEG, PNG, WebP, AVIF. Max 5 MB per image, up to 5 images per product. Images are converted to compressed WebP automatically.',
       },
       {
         title: "Step 11: Set Published and Featured",
@@ -380,7 +373,7 @@ export function HelpGuide() {
             <ul className="mt-1 space-y-1">
               <li>• Formats: JPEG, PNG, WebP, AVIF</li>
               <li>• Max size: 5 MB per image</li>
-              <li>• Max images per product: 8</li>
+              <li>• Max images per product: 5</li>
               <li>• Images are auto-converted to WebP</li>
             </ul>
           </div>

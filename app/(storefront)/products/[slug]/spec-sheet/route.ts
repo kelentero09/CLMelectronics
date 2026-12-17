@@ -5,8 +5,9 @@ import { formatPdfDate } from "@/lib/pdf/utils";
 import { getSiteContent } from "@/lib/site-content";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import { slugSchema } from "@/lib/validators";
+import { getSiteUrl } from "@/lib/site-url";
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://clm-electronics.com").replace(/\/$/, "");
+const SITE_URL = getSiteUrl();
 
 /** Only same-origin paths (/media uploads or /public files) are handed to the browser. */
 function sameOriginImage(url: string | undefined | null): string | null {

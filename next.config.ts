@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 // Gives `next dev` (and build-time prerendering) access to the Cloudflare
-// bindings in wrangler.jsonc: D1 (DB), R2 (MEDIA_BUCKET), Images...
+// bindings in wrangler.jsonc: D1 (DB) and Images.
 // NEXT_DEV_WRANGLER_ENV=local selects the local-only bindings.
 initOpenNextCloudflareForDev();
 

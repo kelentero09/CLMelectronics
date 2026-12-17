@@ -60,6 +60,35 @@ function createAuth() {
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"] },
     },
     trustedOrigins: [siteUrl],
+    // The app calls Better Auth through server actions (getAuth().api.*), which add
+    // the disabled-account check and per-email rate limits. Block the raw HTTP
+    // versions so they can't be used to skip those checks. Server-side api calls
+    // are not affected (disabledPaths is only checked for HTTP requests).
+    // Still reachable: /reset-password/:token (the emailed link), /get-session,
+    // /sign-out, /ok, /error.
+    disabledPaths: [
+      "/sign-in/email",
+      "/sign-in/social",
+      "/sign-up/email",
+      "/request-password-reset",
+      "/reset-password",
+      "/change-password",
+      "/change-email",
+      "/update-user",
+      "/delete-user",
+      "/delete-user/callback",
+      "/set-password",
+      "/verify-password",
+      "/send-verification-email",
+      "/verify-email",
+      "/link-social",
+      "/unlink-account",
+      "/list-accounts",
+      "/account-info",
+      "/get-access-token",
+      "/refresh-token",
+      "/update-session",
+    ],
     // Lets server actions set the session cookie.
     plugins: [nextCookies()],
   });

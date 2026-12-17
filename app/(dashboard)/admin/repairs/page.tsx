@@ -100,7 +100,6 @@ export default async function AdminRepairsPage({ searchParams }: { searchParams:
               <tr key={r.id} className="border-t border-slate-100 align-top">
                 <td className="px-3 py-2">
                   {r.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
                     <Image src={encodeURI(r.image)} unoptimized={isMediaUrl(encodeURI(r.image))} alt={r.boardDescription} width={56} height={40} sizes="56px" className="h-10 w-14 rounded border border-slate-200 bg-white object-contain" />
                   ) : (
                     <span className="text-xs text-slate-400">No photo</span>

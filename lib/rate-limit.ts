@@ -1,12 +1,15 @@
 import { headers } from "next/headers";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 /**
- * Fixed-window rate limiter.
+ * Fixed-window rate limiter. Counters are kept, in order of preference:
  *
- * - If UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN are set, counts are kept
- *   in Redis via the Upstash REST API (works across serverless instances).
- * - Otherwise falls back to a per-instance in-memory map (best effort; fine for
- *   a single long-running server and for local dev).
+ * 1. Upstash Redis, if UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN are set.
+ * 2. The D1 table `rate_limits` (migrations/0003_add_rate_limits.sql). This is
+ *    the normal production path: Workers isolates are short-lived and there are
+ *    many of them, so an in-memory counter alone barely limits anything.
+ * 3. A per-instance in-memory map: last resort if D1 is unreachable or the
+ *    migration hasn't been applied yet (best effort only).
  */
 type Result = { ok: boolean; remaining: number; retryAfterSec: number };
 
@@ -34,18 +37,52 @@ async function upstashIncr(key: string, windowSec: number): Promise<number | nul
   }
 }
 
+let d1Warned = false;
+
+/** Atomic increment in D1. Returns null (caller falls back to memory) on any failure. */
+async function d1Incr(key: string, windowSec: number): Promise<number | null> {
+  try {
+    const { env, ctx } = await getCloudflareContext({ async: true });
+    if (!env.DB) return null;
+    const nowSec = Math.floor(Date.now() / 1000);
+    const row = await env.DB.prepare(
+      `INSERT INTO rate_limits ("key", "count", "expiresAt") VALUES (?1, 1, ?2)
+       ON CONFLICT("key") DO UPDATE SET "count" = "count" + 1
+       RETURNING "count"`
+    )
+      .bind(key, nowSec + windowSec)
+      .first<{ count: number }>();
+    // Occasionally clear expired rows so the table stays tiny.
+    if (Math.random() < 0.02) {
+      const cleanup = env.DB.prepare(`DELETE FROM rate_limits WHERE "expiresAt" < ?1`).bind(nowSec).run();
+      if (ctx?.waitUntil) ctx.waitUntil(cleanup.catch(() => {}));
+      else await cleanup.catch(() => {});
+    }
+    return typeof row?.count === "number" ? row.count : null;
+  } catch (e) {
+    if (!d1Warned) {
+      d1Warned = true;
+      console.warn(
+        "[rate-limit] D1 counter unavailable, using in-memory limits (run `pnpm db:migrate`?):",
+        e instanceof Error ? e.message : e
+      );
+    }
+    return null;
+  }
+}
+
 export async function rateLimit(
   bucket: string,
   identifier: string,
   { limit, windowSec }: { limit: number; windowSec: number }
 ): Promise<Result> {
   const windowId = Math.floor(Date.now() / (windowSec * 1000));
-  const key = `rl:${bucket}:${identifier}:${windowId}`;
+  const key = `rl:${bucket}:${identifier.slice(0, 300)}:${windowId}`;
   const retryAfterSec = windowSec - (Math.floor(Date.now() / 1000) % windowSec);
 
-  const remote = await upstashIncr(key, windowSec);
-  if (remote !== null) {
-    return { ok: remote <= limit, remaining: Math.max(0, limit - remote), retryAfterSec };
+  const shared = (await upstashIncr(key, windowSec)) ?? (await d1Incr(key, windowSec));
+  if (shared !== null) {
+    return { ok: shared <= limit, remaining: Math.max(0, limit - shared), retryAfterSec };
   }
 
   const now = Date.now();
@@ -63,16 +100,15 @@ export async function rateLimit(
 }
 
 /**
- * Client IP from headers set by the hosting platform. `x-real-ip` /
- * platform headers are set by the proxy and can't be spoofed by the client;
- * for `x-forwarded-for` we take the LAST hop (appended by our own proxy),
- * not the first (client-controlled).
+ * Client IP. On Cloudflare, `cf-connecting-ip` is set by the edge and can't be
+ * spoofed, so it is checked first. Other headers (e.g. x-vercel-forwarded-for,
+ * x-real-ip) pass through from the client unchanged on Workers and must not
+ * take priority. Fallback for local dev: the LAST `x-forwarded-for` hop.
  */
 export async function getClientIp(): Promise<string> {
   const h = await headers();
-  const direct =
-    h.get("x-vercel-forwarded-for") || h.get("cf-connecting-ip") || h.get("x-real-ip");
-  if (direct) return direct.split(",")[0].trim();
+  const cf = h.get("cf-connecting-ip");
+  if (cf) return cf.trim();
   const xff = h.get("x-forwarded-for");
   if (xff) {
     const parts = xff.split(",").map((s) => s.trim()).filter(Boolean);

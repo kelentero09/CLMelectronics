@@ -1,10 +1,9 @@
 /**
  * Seed: 5 fixed categories (idempotent upsert) + ADMIN user + clearly-marked
- * SAMPLE products for development. Run AFTER the D1 migrations:
+ * SAMPLE products for development (--local only). Run AFTER the D1 migrations:
  *   pnpm seed --local     (local D1 in .wrangler/state)
  *   pnpm seed             (remote D1; needs `wrangler login`)
  * Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD to create a sign-in for the admin.
- * Replace or remove ALL SAMPLE products with CLM-approved content before launch.
  */
 import "dotenv/config";
 import { connectD1 } from "../scripts/d1.mjs";
@@ -117,8 +116,12 @@ async function seed(prisma: Db) {
     console.log(`Admin user ready: ${ADMIN_EMAIL} (no password — set SEED_ADMIN_PASSWORD, min 8 chars, to enable sign-in).`);
   }
 
+  // Demo products are for local development only: never put them in the real database.
+  const seedSamples = process.argv.includes("--local");
   const existingSamples = await prisma.product.count({ where: { referenceCode: { startsWith: "SAMPLE-" } } });
-  if (existingSamples === 0) {
+  if (!seedSamples) {
+    console.log("Skipped sample products (only seeded with --local).");
+  } else if (existingSamples === 0) {
     for (const s of SAMPLE_PRODUCTS) {
       const category = await prisma.category.findUnique({ where: { slug: s.categorySlug } });
       await prisma.product.create({

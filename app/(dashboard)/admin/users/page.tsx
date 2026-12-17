@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import { requireAdmin } from "@/lib/authz";
+import { isSuperAdminEmail, requireAdmin } from "@/lib/authz";
 import { UsersManager } from "@/components/dashboard/users-manager";
 
 export const dynamic = "force-dynamic";
@@ -40,7 +40,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
           <h1 className="text-xl font-bold text-navy-900">Manage Users ({total})</h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-600">
             Invite admins by email. Invited users receive an email to set their own password — no one else sees it.
-            Only <span className="font-semibold">active ADMINs</span> can see this page.
+            Only <span className="font-semibold">active admins</span> can see this page. The superadmin account is protected and can’t be disabled or removed.
           </p>
         </div>
       </div>
@@ -53,7 +53,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
             id: u.id,
             email: u.email,
             name: u.name,
-            role: u.role,
+            role: isSuperAdminEmail(u.email) ? "SUPERADMIN" : u.role,
             isActive: u.isActive,
             invitedAt: u.invitedAt ? u.invitedAt.toISOString() : null,
             inviteAccepted: u.inviteAccepted,
@@ -72,7 +72,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
           <li>Enter email → Invite → a one-time link (valid 24 hours) is emailed, or shown to copy if email isn’t configured.</li>
           <li>Invitee clicks email → sets password on first visit → then logs in at <code className="rounded bg-white px-1 py-0.5">/login</code>.</li>
           <li>Disable = block login (signs them out) but keep the record. Remove = delete the user, their password and sessions.</li>
-          <li>You cannot disable/remove yourself or the last active admin.</li>
+          <li>You cannot disable/remove yourself, the superadmin, or the last active admin.</li>
         </ol>
       </div>
     </div>

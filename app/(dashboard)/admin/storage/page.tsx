@@ -1,9 +1,9 @@
-import { getStorageStats, exportInquiriesToArchive } from "@/app/actions/storage";
+import { getStorageStats } from "@/app/actions/storage";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { StorageManager } from "@/components/dashboard/storage-manager";
 import { requireAdmin } from "@/lib/authz";
+import { IMAGE_MAX_DIMENSION, IMAGE_WEBP_QUALITY, MAX_IMAGES_PER_PRODUCT } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Storage Dashboard" };
@@ -172,12 +172,12 @@ export default async function StorageDashboardPage() {
                 {stats.products.totalImages > 2000 && (
                   <div className="rounded border border-blue-200 bg-blue-50 p-2">
                     <p className="font-semibold text-blue-900">💡 Image Storage Growing</p>
-                    <p className="mt-1">Current images optimized to 600px/70% quality. For 10K+ products, consider external CDN.</p>
+                    <p className="mt-1">Images are stored as WebP, {IMAGE_MAX_DIMENSION}px max at {IMAGE_WEBP_QUALITY}% quality. For thousands of products, consider R2 storage.</p>
                   </div>
                 )}
                 <div className="rounded border border-green-200 bg-green-50 p-2">
                   <p className="font-semibold text-green-900">✓ Aggressive Optimization Active</p>
-                  <p className="mt-1">Images: 600px max, 70% quality. Inquiries: 500char limit, fixed fields.</p>
+                  <p className="mt-1">Images: WebP, {IMAGE_MAX_DIMENSION}px max, {IMAGE_WEBP_QUALITY}% quality, {MAX_IMAGES_PER_PRODUCT} per product. Inquiries: 500 char limit, fixed fields.</p>
                 </div>
               </div>
             </CardContent>

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
 import { Label } from "@/components/ui/form";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { IMAGE_MAX_DIMENSION, IMAGE_WEBP_QUALITY, MAX_IMAGES_PER_PRODUCT } from "@/lib/catalog";
 
 export function StorageManager({ oldInquiryCount }: { oldInquiryCount: number }) {
   const router = useRouter();
@@ -28,7 +29,7 @@ export function StorageManager({ oldInquiryCount }: { oldInquiryCount: number })
       } else {
         toast.error(result.error);
       }
-    } catch (e) {
+    } catch {
       toast.error("Failed to cleanup inquiries");
     } finally {
       setPending(false);
@@ -58,7 +59,7 @@ export function StorageManager({ oldInquiryCount }: { oldInquiryCount: number })
       } else {
         toast.error(result.error);
       }
-    } catch (e) {
+    } catch {
       toast.error("Failed to archive inquiries");
     } finally {
       setArchiving(false);
@@ -78,8 +79,8 @@ export function StorageManager({ oldInquiryCount }: { oldInquiryCount: number })
               Managing old inquiries can significantly reduce database storage usage.
             </p>
             <p className="mt-2 text-xs text-slate-500">
-              <strong>Current Optimization:</strong> Images at 600px/70% quality, Inquiries limited to 500 chars.
-              For 10K products with 8 images each: ~1.6-4.8GB storage (still requires external CDN for free tier).
+              <strong>Current Optimization:</strong> Images are WebP, {IMAGE_MAX_DIMENSION}px max at {IMAGE_WEBP_QUALITY}% quality
+              (up to {MAX_IMAGES_PER_PRODUCT} per product, typically 50-150 KB each). Inquiries limited to 500 chars.
             </p>
           </div>
           

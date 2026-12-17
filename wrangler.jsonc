@@ -24,7 +24,9 @@
 
   "vars": {
     // Public URL of the site, used for email links and auth. Update for your domain.
-    "NEXT_PUBLIC_SITE_URL": "https://clmelectronics.kelentero09.workers.dev"
+    "NEXT_PUBLIC_SITE_URL": "https://clmelectronics.kelentero09.workers.dev",
+    // The protected top account: no other admin can disable, remove or re-invite it. See lib/authz.ts.
+    "SUPERADMIN_EMAIL": "kelentero09@gmail.com"
   },
 
   // Next.js image optimization (and upload resizing in lib/storage.ts).
@@ -47,7 +49,7 @@
      * Data lives in .wrangler/state. Load it with `pnpm db:migrate:local`.
      */
     "local": {
-      "vars": { "NEXT_PUBLIC_SITE_URL": "http://localhost:3000" },
+      "vars": { "NEXT_PUBLIC_SITE_URL": "http://localhost:3000", "SUPERADMIN_EMAIL": "kelentero09@gmail.com" },
       "images": { "binding": "IMAGES" },
       "d1_databases": [
         { "binding": "DB", "database_name": "clm", "database_id": "local-clm-catalog", "migrations_dir": "migrations" }

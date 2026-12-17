@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
-import { requireAdmin } from "@/lib/authz";
+import { isSuperAdmin, isSuperAdminEmail, requireAdmin } from "@/lib/authz";
 import { unstable_rethrow } from "next/navigation";
 import { generateToken, hashToken } from "@/lib/tokens";
 import { getSiteUrl } from "@/lib/site-url";
@@ -19,6 +19,31 @@ function fail(error: unknown): UserActionResult {
   return { ok: false, error: "Something went wrong. Please try again." };
 }
 
+/**
+ * Any admin can manage other admins, but the superadmin account is protected:
+ * only the superadmin can invite or re-invite that email (an invite link lets
+ * its holder set the password), and nobody can disable or remove it.
+ */
+const SUPERADMIN_PROTECTED = "That is the superadmin account. Only the superadmin can change it.";
+
+/**
+ * An admin who can actually sign in: active ADMIN with a password set.
+ * Pending invites (no password yet) don't count toward the "last admin" guard.
+ */
+const usableAdminWhere = {
+  isActive: true,
+  role: "ADMIN",
+  accounts: { some: { password: { not: null } } },
+} as const;
+
+async function countUsableAdmins(): Promise<number> {
+  return prisma.user.count({ where: usableAdminWhere });
+}
+
+async function isUsableAdmin(userId: string): Promise<boolean> {
+  return (await prisma.user.count({ where: { id: userId, ...usableAdminWhere } })) > 0;
+}
+
 export async function inviteUser(formData: FormData): Promise<UserActionResult> {
   try {
     const { appUser: currentUser } = await requireAdmin();
@@ -31,6 +56,7 @@ export async function inviteUser(formData: FormData): Promise<UserActionResult> 
     if (!parsed.success) return { ok: false, error: firstIssueMessage(parsed.error) };
     const email = parsed.data.email;
     const name = parsed.data.name?.trim() || null;
+    if (isSuperAdminEmail(email) && !isSuperAdmin(currentUser)) return { ok: false, error: SUPERADMIN_PROTECTED };
 
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing && existing.isActive) {
@@ -67,12 +93,13 @@ export async function inviteUser(formData: FormData): Promise<UserActionResult> 
 
 export async function resendInvite(emailRaw: string): Promise<UserActionResult> {
   try {
-    await requireAdmin();
+    const { appUser: currentUser } = await requireAdmin();
     const email = String(emailRaw).trim().toLowerCase();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "Invalid email" };
 
     const appUser = await prisma.user.findUnique({ where: { email } });
     if (!appUser) return { ok: false, error: "User not found" };
+    if (isSuperAdminEmail(email) && !isSuperAdmin(currentUser)) return { ok: false, error: SUPERADMIN_PROTECTED };
     if (!appUser.isActive) return { ok: false, error: "User is disabled — enable first." };
 
     const siteUrl = getSiteUrl();
@@ -101,9 +128,10 @@ export async function toggleUserActive(userId: string, isActive: boolean): Promi
     if (target.email.toLowerCase() === currentUser.email.toLowerCase()) {
       return { ok: false, error: "You cannot disable your own account." };
     }
-    if (!isActive) {
-      const activeCount = await prisma.user.count({ where: { isActive: true } });
-      if (activeCount <= 1) return { ok: false, error: "Cannot disable the last active admin." };
+    if (isSuperAdminEmail(target.email)) return { ok: false, error: "The superadmin account cannot be disabled." };
+    if (!isActive && (await isUsableAdmin(target.id))) {
+      const usable = await countUsableAdmins();
+      if (usable <= 1) return { ok: false, error: "Cannot disable the last active admin." };
     }
     await prisma.user.update({ where: { id: userId }, data: { isActive } });
     // Disabling signs the user out everywhere.
@@ -123,8 +151,8 @@ export async function removeUser(userId: string): Promise<UserActionResult> {
     if (target.email.toLowerCase() === currentUser.email.toLowerCase()) {
       return { ok: false, error: "You cannot remove your own account." };
     }
-    const activeCount = await prisma.user.count({ where: { isActive: true } });
-    if (target.isActive && activeCount <= 1) {
+    if (isSuperAdminEmail(target.email)) return { ok: false, error: "The superadmin account cannot be removed." };
+    if ((await isUsableAdmin(target.id)) && (await countUsableAdmins()) <= 1) {
       return { ok: false, error: "Cannot remove the last active admin." };
     }
 

@@ -4,18 +4,19 @@
  * Served by app/media/[...path]/route.ts, so a stored image URL looks like
  * /media/clm/<productId>/<file>.webp.
  *
- * Uploads are re-encoded to a 600px WebP with the Cloudflare Images binding
- * (IMAGES) when available; otherwise the browser-downscaled WebP from
- * lib/client-image.ts is stored as-is. D1 rows are limited to 2 MB.
+ * Uploads are re-encoded to WebP (max IMAGE_MAX_DIMENSION px, quality
+ * IMAGE_WEBP_QUALITY, see lib/catalog.ts) with the Cloudflare Images binding
+ * (IMAGES) when available; otherwise the browser-made WebP from
+ * lib/client-image.ts (same size and quality) is stored as-is.
+ * D1 rows are limited to 2 MB.
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { prisma } from "@/lib/db";
 import { ALLOWED_IMAGE_TYPES, MAX_IMAGE_SIZE_BYTES, validateImageFile } from "@/lib/validators";
 import { MEDIA_PREFIX } from "@/lib/media";
+import { IMAGE_MAX_DIMENSION, IMAGE_WEBP_QUALITY } from "@/lib/catalog";
 
 export { MEDIA_PREFIX };
-export const WEBP_QUALITY = 70;
-const MAX_DIMENSION = 600;
 /** Stay under D1's 2 MB row limit. */
 export const MAX_STORED_IMAGE_BYTES = 1_900_000;
 
@@ -27,8 +28,8 @@ async function toWebP(file: File): Promise<{ body: Uint8Array; contentType: stri
     const { env } = await getCloudflareContext({ async: true });
     if (env.IMAGES) {
       const result = await env.IMAGES.input(file.stream())
-        .transform({ width: MAX_DIMENSION, height: MAX_DIMENSION, fit: "scale-down" })
-        .output({ format: "image/webp", quality: WEBP_QUALITY });
+        .transform({ width: IMAGE_MAX_DIMENSION, height: IMAGE_MAX_DIMENSION, fit: "scale-down" })
+        .output({ format: "image/webp", quality: IMAGE_WEBP_QUALITY });
       return { body: new Uint8Array(await result.response().arrayBuffer()), contentType: "image/webp" };
     }
   } catch (e) {
