@@ -5,7 +5,7 @@ import { revalidatePath, updateTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/authz";
 import { productSchema, firstIssueMessage } from "@/lib/validators";
-import { slugify } from "@/lib/utils";
+import { baseSlug, pickUniqueSlug } from "@/lib/slug";
 import { uploadProductImage, deleteProductImage, storagePathFromUrl } from "@/lib/storage";
 import { MAX_IMAGES_PER_PRODUCT } from "@/lib/catalog";
 
@@ -32,7 +32,8 @@ function parseProductForm(form: FormData) {
   const condition = String(form.get("condition") || "").trim();
   return {
     name: String(form.get("name") || "").trim(),
-    slug: String(form.get("slug") || "").trim() || slugify(String(form.get("name") || "")),
+    // Placeholder so validation passes; the real slug is set by uniqueProductSlug().
+    slug: baseSlug(String(form.get("name") || ""), "product"),
     referenceCode: String(form.get("referenceCode") || "").trim(),
     categoryId: categoryId || null,
     model: String(form.get("model") || "").trim() || null,
@@ -47,6 +48,19 @@ function parseProductForm(form: FormData) {
     published: form.get("published") === "on",
     featured: form.get("featured") === "on",
   };
+}
+
+/**
+ * Slug made from the product name. If another product (including deleted ones,
+ * which still hold their slug) already uses it, a number is added.
+ */
+async function uniqueProductSlug(name: string, excludeId?: string): Promise<string> {
+  const base = baseSlug(name, "product");
+  const rows = await prisma.product.findMany({
+    where: { slug: { startsWith: base }, ...(excludeId ? { id: { not: excludeId } } : {}) },
+    select: { slug: true },
+  });
+  return pickUniqueSlug(base, rows.map((r) => r.slug));
 }
 
 function collectFiles(form: FormData): File[] {
@@ -73,7 +87,8 @@ export async function createProduct(form: FormData): Promise<ActionResult> {
     const parsed = productSchema.safeParse(parseProductForm(form));
     if (!parsed.success) return { ok: false, error: firstIssueMessage(parsed.error) };
 
-    const product = await prisma.product.create({ data: { ...parsed.data, specifications: parsed.data.specifications ?? undefined } });
+    const slug = await uniqueProductSlug(parsed.data.name);
+    const product = await prisma.product.create({ data: { ...parsed.data, slug, specifications: parsed.data.specifications ?? undefined } });
 
     const files = collectFiles(form);
     for (let i = 0; i < files.length; i++) {
@@ -114,9 +129,12 @@ export async function updateProduct(id: string, form: FormData): Promise<ActionR
     });
     if (!existing || existing.deletedAt) return { ok: false, error: "Product not found" };
 
+    // The slug follows the name: it only changes when the product is renamed.
+    const slug = parsed.data.name === existing.name ? existing.slug : await uniqueProductSlug(parsed.data.name, id);
+
     const product = await prisma.product.update({
       where: { id },
-      data: { ...parsed.data, specifications: parsed.data.specifications ?? undefined },
+      data: { ...parsed.data, slug, specifications: parsed.data.specifications ?? undefined },
     });
 
     const slotsLeft = Math.max(0, MAX_IMAGES_PER_PRODUCT - existing.images.length);
@@ -141,6 +159,7 @@ export async function updateProduct(id: string, form: FormData): Promise<ActionR
     }
 
     revalidateCatalog(product.slug);
+    if (existing.slug !== product.slug) revalidatePath(`/products/${existing.slug}`);
     return { ok: true, id: product.id, slug: product.slug };
   } catch (e) {
     unstable_rethrow(e);

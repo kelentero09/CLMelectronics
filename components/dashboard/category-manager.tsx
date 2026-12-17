@@ -127,7 +127,6 @@ function CategoryForm({
 }) {
   const [name, setName] = useState(initial?.name ?? "");
   const [slug, setSlug] = useState(initial?.slug ?? "");
-  const [touched, setTouched] = useState(!!initial);
   return (
     <Card>
       <CardContent>
@@ -136,12 +135,17 @@ function CategoryForm({
             <Label htmlFor="cat-name">Name *</Label>
             <Input
               id="cat-name" name="name" required minLength={2} maxLength={120} value={name}
-              onChange={(e) => { setName(e.target.value); if (!touched) setSlug(slugify(e.target.value)); }}
+              onChange={(e) => {
+                // The slug is automatic. Existing categories show their saved slug until saved again.
+                setName(e.target.value);
+                if (!initial) setSlug(slugify(e.target.value));
+              }}
             />
           </div>
           <div>
-            <Label htmlFor="cat-slug">Slug * (appears in public URLs)</Label>
-            <Input id="cat-slug" name="slug" required value={slug} onChange={(e) => { setTouched(true); setSlug(e.target.value); }} />
+            <Label htmlFor="cat-slug">Slug (automatic, appears in public URLs)</Label>
+            <Input id="cat-slug" readOnly tabIndex={-1} value={slug} placeholder="created from the name" className="cursor-not-allowed bg-slate-100 text-slate-500" />
+            <p className="mt-1 text-xs text-slate-500">Made from the name. A number is added if it’s already in use.</p>
           </div>
           <div className="sm:col-span-2">
             <Label htmlFor="cat-desc">Description</Label>

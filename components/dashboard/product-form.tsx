@@ -61,7 +61,6 @@ export function ProductForm({
 }) {
   const router = useRouter();
   const [values, setValues] = useState<ProductFormInitial>({ ...EMPTY, ...initial });
-  const [slugTouched, setSlugTouched] = useState(mode === "edit");
   const [specs, setSpecs] = useState<{ key: string; value: string }[]>(initial?.specifications ?? []);
   const [previews, setPreviews] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -138,14 +137,17 @@ export function ProductForm({
           <Input
             id="pf-name" name="name" required minLength={2} maxLength={200} value={values.name}
             onChange={(e) => {
-              set("name", e.target.value);
-              if (!slugTouched) set("slug", slugify(e.target.value));
+              // The slug is automatic: it follows the name (kept as is while the name is unchanged).
+              const name = e.target.value;
+              set("name", name);
+              set("slug", mode === "edit" && initial?.slug && name === initial.name ? initial.slug : slugify(name));
             }}
           />
         </div>
         <div>
-          <Label htmlFor="pf-slug">Slug *</Label>
-          <Input id="pf-slug" name="slug" required value={values.slug} onChange={(e) => { setSlugTouched(true); set("slug", e.target.value); }} />
+          <Label htmlFor="pf-slug">Slug (automatic)</Label>
+          <Input id="pf-slug" readOnly tabIndex={-1} aria-describedby="pf-slug-hint" value={values.slug} placeholder="created from the name" className="cursor-not-allowed bg-slate-100 text-slate-500" />
+          <p id="pf-slug-hint" className="mt-1 text-xs text-slate-500">Made from the name. A number is added if it’s already in use.</p>
         </div>
         <div>
           <Label htmlFor="pf-ref">Reference code *</Label>

@@ -61,9 +61,9 @@ const sections: Section[] = [
           'Enter the product name in the "Name" field. This is required and will be displayed on the website. Example: "DISCO DAD 321 Automatic Die Bonder".',
       },
       {
-        title: "Step 3: Set the Slug",
+        title: "Step 3: The Slug (automatic)",
         details:
-          'The slug is auto-generated from the name (used in the URL). You can change it if needed. Example: "disco-dad-321-automatic-die-bonder".',
+          'The slug is the last part of the product’s web address. It is created automatically from the name and can’t be typed. If another product already uses it, a number is added (for example “-2”). Renaming a product changes its slug and web address. Example: "disco-dad-321-automatic-die-bonder".',
       },
       {
         title: "Step 4: Enter Reference Code",
@@ -168,12 +168,12 @@ const sections: Section[] = [
       {
         title: "Step 2: Create a New Category",
         details:
-          'Click "+ New Category". Enter a Name (required) and a Slug (auto-generated, used in URLs). Add a Description if needed. Set the Sort Order to control where it appears in the list. Check "Active" to make it visible. Click "Create".',
+          'Click "+ New Category". Enter a Name (required). The Slug used in URLs is created automatically from the name. Add a Description if needed. Set the Sort Order to control where it appears in the list. Check "Active" to make it visible. Click "Create".',
       },
       {
         title: "Step 3: Edit a Category",
         details:
-          'Click "Edit" on any category card. Change the name, slug, description, or sort order. Click "Save".',
+          'Click "Edit" on any category card. Change the name, description, or sort order. Click "Save".',
       },
       {
         title: "Step 4: Activate / Deactivate",
