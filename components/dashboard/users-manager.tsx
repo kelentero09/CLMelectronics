@@ -211,6 +211,9 @@ export function UsersManager({
               ) : (
                 users.map((u) => {
                   const isSelf = u.email.toLowerCase() === currentUserEmail.toLowerCase();
+                  // Protected account (page.tsx sets this role from SUPERADMIN_EMAIL).
+                  // The server actions refuse these too; this only greys the buttons out.
+                  const isSuper = u.role === "SUPERADMIN";
                   return (
                     <tr key={u.id} className={isSelf ? "bg-amber-50/50" : undefined}>
                       <td className="px-4 py-3">
@@ -258,9 +261,9 @@ export function UsersManager({
                             type="button"
                             variant={u.isActive ? "secondary" : "primary"}
                             size="sm"
-                            disabled={pending || isSelf}
+                            disabled={pending || isSelf || isSuper}
                             onClick={() => handleToggle(u)}
-                            title={isSelf ? "Cannot change your own status" : undefined}
+                            title={isSuper ? "The superadmin account cannot be disabled" : isSelf ? "Cannot change your own status" : undefined}
                           >
                             {u.isActive ? "Disable" : "Enable"}
                           </Button>
@@ -268,9 +271,9 @@ export function UsersManager({
                             type="button"
                             variant="danger"
                             size="sm"
-                            disabled={pending || isSelf}
+                            disabled={pending || isSelf || isSuper}
                             onClick={() => handleRemove(u)}
-                            title={isSelf ? "Cannot remove yourself" : "Remove user"}
+                            title={isSuper ? "The superadmin account cannot be removed" : isSelf ? "Cannot remove yourself" : "Remove user"}
                           >
                             Remove
                           </Button>
