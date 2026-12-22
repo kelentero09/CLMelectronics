@@ -24,7 +24,7 @@
 
   "vars": {
     // Public URL of the site, used for email links and auth. Update for your domain.
-    "NEXT_PUBLIC_SITE_URL": "https://clmelectronics.kelentero09.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://clm-electronics.com",
     // The protected top account: no other admin can disable, remove or re-invite it. See lib/authz.ts.
     "SUPERADMIN_EMAIL": "kelentero09@gmail.com"
   },
