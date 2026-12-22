@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CLM Admin User Manual</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1e293b; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 20pt; color: #0f1b2d; margin: 0 0 4pt; padding-bottom: 6pt; border-bottom: 2.5pt solid #2563eb; }
+  h2 { font-size: 13pt; color: #0f1b2d; margin: 16pt 0 4pt; }
+  h3 { font-size: 10.5pt; color: #0f1b2d; margin: 10pt 0 2pt; }
+  p { margin: 4pt 0; }
+  section { page-break-before: always; }
+  .lead { color: #475569; margin-bottom: 8pt; }
+  ol, ul { margin: 4pt 0 6pt; padding-left: 18pt; }
+  li { margin: 2.5pt 0; }
+  b.ui { background: #eef2f7; border: 0.5pt solid #cbd5e1; border-radius: 3pt; padding: 0 3pt; font-weight: 600; white-space: nowrap; }
+  .n { display: inline-block; width: 13pt; height: 13pt; line-height: 13pt; border-radius: 50%; background: #dc2626; color: #fff; font-size: 8pt; font-weight: 700; text-align: center; }
+  figure { margin: 8pt 0 10pt; page-break-inside: avoid; }
+  .shot { position: relative; border: 0.75pt solid #94a3b8; border-radius: 4pt; overflow: hidden; }
+  .shot img { display: block; width: 100%; }
+  .pin { position: absolute; transform: translate(-50%, -50%); width: 12pt; height: 12pt; line-height: 12pt; border-radius: 50%; background: #dc2626; color: #fff; font-size: 7.5pt; font-weight: 700; text-align: center; box-shadow: 0 0 0 1.5pt #fff; }
+  figcaption { font-size: 8.5pt; color: #64748b; margin-top: 3pt; }
+  .tip, .warn { border-radius: 4pt; padding: 6pt 9pt; margin: 8pt 0; page-break-inside: avoid; font-size: 9.5pt; }
+  .tip { background: #fffbeb; border: 0.75pt solid #fcd34d; }
+  .warn { background: #fef2f2; border: 0.75pt solid #fca5a5; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.5pt; page-break-inside: avoid; }
+  th, td { border: 0.5pt solid #cbd5e1; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; }
+  /* cover */
+  .cover { page-break-before: avoid; height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .kicker { color: #2563eb; font-weight: 700; letter-spacing: 1.5pt; font-size: 10pt; }
+  .cover .title { font-size: 34pt; font-weight: 800; color: #0f1b2d; line-height: 1.1; margin: 8pt 0; }
+  .cover .sub { font-size: 13pt; color: #475569; }
+  .cover .meta { margin-top: 30pt; font-size: 10pt; color: #64748b; border-top: 0.75pt solid #cbd5e1; padding-top: 8pt; }
+  .toc { page-break-before: always; }
+  .toc ol { font-size: 11pt; line-height: 1.9; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img src="img/logo.jpg" alt="CLM logo" style="width:38mm;height:38mm;object-fit:contain;margin-bottom:14pt">
+  <div class="kicker">CLM ELECTRONICS ENGINEERING SERVICES</div>
+  <div class="title">Website Admin<br>User Manual</div>
+  <div class="sub">Step-by-step guide to managing products, categories, board repairs, website text, inquiries and admin users.</div>
+  <div class="meta">
+    Admin address: <b>https://clm-electronics.com/login</b><br>
+    Version: December 2026 &nbsp;·&nbsp; For CLM admin staff only
+  </div>
+</div>
+
+<div class="toc">
+  <h1>Contents</h1>
+  <ol>
+    <li>Signing in and signing out</li>
+    <li>The admin screen at a glance</li>
+    <li>Dashboard</li>
+    <li>Products: view, search, publish, delete</li>
+    <li>How to add a product</li>
+    <li>How to edit a product</li>
+    <li>Categories</li>
+    <li>Board repairs</li>
+    <li>Website content (text on the public pages)</li>
+    <li>Customer inquiries</li>
+    <li>Admin users</li>
+    <li>Storage</li>
+    <li>Quick reference and common problems</li>
+  </ol>
+  <div class="tip"><b>How to read this manual.</b> Red numbered circles on a screenshot, such as <span class="n">1</span>, match the numbered step beside it. Words in a grey box, such as <b class="ui">Create Product</b>, are buttons or fields you will see on screen. The sample values in the screenshots (for example “DISCO DAD 321 Automatic Dicing Saw”) are examples only.</div>
+</div>
+
+<!-- 1 -->
+<section>
+  <h1>1. Signing in and signing out</h1>
+  <p class="lead">Only invited CLM admins can sign in. There is no public sign-up.</p>
+  <ol>
+    <li>Open <b>https://clm-electronics.com/login</b> in your browser.</li>
+    <li>Type your <b class="ui">Email</b> <span class="n">1</span> and <b class="ui">Password</b> <span class="n">2</span>.</li>
+    <li>Click <b class="ui">Sign In</b> <span class="n">3</span>. The Dashboard opens.</li>
+  </ol>
+  <figure>
+    <div class="shot"><img src="img/login.jpg" alt="Admin sign-in page">
+      <span class="pin" style="left:39.2%;top:22.5%">1</span>
+      <span class="pin" style="left:39.2%;top:31%">2</span>
+      <span class="pin" style="left:39.2%;top:37%">3</span>
+      <span class="pin" style="left:54.5%;top:42.2%">4</span>
+    </div>
+    <figcaption>The Admin Sign In page.</figcaption>
+  </figure>
+  <h3>Forgot your password?</h3>
+  <ol>
+    <li>Click <b class="ui">Forgot password?</b> <span class="n">4</span> and enter your email.</li>
+    <li>Open the email you receive and click the link. The link works for 1 hour.</li>
+    <li>Type a new password (at least 8 characters), then sign in with it.</li>
+  </ol>
+  <h3>First time signing in</h3>
+  <p>An existing admin must invite you (see section 11). You receive an email with a link that is valid for 24 hours. Click it, set your own password, then sign in at the address above.</p>
+  <h3>Signing out</h3>
+  <p>Click <b class="ui">Sign Out</b> at the bottom of the left menu. Always sign out on a shared computer. You are signed out automatically after 7 days without use.</p>
+  <div class="warn"><b>Always use clm-electronics.com.</b> The older address ending in <i>workers.dev</i> may not let you sign in.</div>
+</section>
+
+<!-- 2 -->
+<section>
+  <h1>2. The admin screen at a glance</h1>
+  <p class="lead">Every admin page has the same layout: a dark menu on the left and the working area on the right.</p>
+  <figure>
+    <div class="shot"><img src="img/dashboard.jpg" alt="Admin layout">
+      <span class="pin" style="left:12.3%;top:33%">1</span>
+      <span class="pin" style="left:25.5%;top:2.3%">2</span>
+      <span class="pin" style="left:8.5%;top:91.7%">3</span>
+      <span class="pin" style="left:8.5%;top:96.5%">4</span>
+    </div>
+    <figcaption>The admin layout, shown on the Dashboard.</figcaption>
+  </figure>
+  <ul>
+    <li><span class="n">1</span> <b>Left menu.</b> Click a name to open that section. The current section is highlighted.</li>
+    <li><span class="n">2</span> <b>Signed in as.</b> Shows which account you are using.</li>
+    <li><span class="n">3</span> <b class="ui">Sign Out</b> ends your session.</li>
+    <li><span class="n">4</span> <b class="ui">← View Catalog</b> opens the public website so you can see what customers see.</li>
+  </ul>
+  <table>
+    <tr><th style="width:26%">Menu item</th><th>What you do there</th></tr>
+    <tr><td>Dashboard</td><td>See totals and charts for products, inquiries and board repairs.</td></tr>
+    <tr><td>Products</td><td>List, search, publish, edit and delete products.</td></tr>
+    <tr><td>Add Product</td><td>Create a new product.</td></tr>
+    <tr><td>Categories</td><td>Create and manage the product groups.</td></tr>
+    <tr><td>Board Repairs</td><td>Manage the list of boards CLM has repaired.</td></tr>
+    <tr><td>Website Content</td><td>Change the text shown on the public pages.</td></tr>
+    <tr><td>Inquiries</td><td>Read customer messages and track their status.</td></tr>
+    <tr><td>Users</td><td>Invite, disable or remove admins.</td></tr>
+    <tr><td>Storage</td><td>Check how much data the site is using.</td></tr>
+    <tr><td>Help Guide</td><td>A short version of this manual inside the admin.</td></tr>
+  </table>
+</section>
+
+<!-- 3 -->
+<section>
+  <h1>3. Dashboard</h1>
+  <p class="lead">The Dashboard is the first page after signing in. It is for viewing only; nothing here changes the website.</p>
+  <figure>
+    <div class="shot"><img src="img/dashboard.jpg" alt="Dashboard top">
+      <span class="pin" style="left:12.6%;top:16.5%">1</span>
+      <span class="pin" style="left:82.2%;top:7%">2</span>
+      <span class="pin" style="left:12.6%;top:38%">3</span>
+    </div>
+    <figcaption>Top of the Dashboard.</figcaption>
+  </figure>
+  <ul>
+    <li><span class="n">1</span> <b>Four summary cards:</b> Products, New Inquiries, Board Repairs and Catalog Completeness. Click a card to open that section.</li>
+    <li><span class="n">2</span> <b>Shortcuts:</b> <b class="ui">+ New product</b> opens the Add Product form; <b class="ui">Review inquiries</b> opens new inquiries.</li>
+    <li><span class="n">3</span> <b>Charts:</b> inquiries per week and how many inquiries are New, Contacted or Completed.</li>
+  </ul>
+  <p>Scroll down for more panels:</p>
+  <figure>
+    <div class="shot"><img src="img/dashboard-2.jpg" alt="Dashboard lower part">
+      <span class="pin" style="left:70%;top:17.1%">4</span>
+      <span class="pin" style="left:12.6%;top:49%">5</span>
+    </div>
+    <figcaption>Lower part of the Dashboard.</figcaption>
+  </figure>
+  <ul>
+    <li><span class="n">4</span> <b>Catalog health</b> lists things to fix: products without a photo, without a category, without a short description, and drafts that are not published. “None” means nothing needs fixing.</li>
+    <li><span class="n">5</span> <b>Board repairs by station</b>, <b>Latest inquiries</b> and <b>Recently updated products</b>. Click <b class="ui">View all</b> on any panel to open the full list.</li>
+  </ul>
+  <div class="tip"><b>Catalog Completeness</b> is the share of products that have a photo, a category and a description. Aim for 100%.</div>
+</section>
+
+<!-- 4 -->
+<section>
+  <h1>4. Products: view, search, publish, delete</h1>
+  <p class="lead">Click <b class="ui">Products</b> in the left menu to see every product.</p>
+  <figure>
+    <div class="shot"><img src="img/products.jpg" alt="Products list">
+      <span class="pin" style="left:12.6%;top:13.5%">1</span>
+      <span class="pin" style="left:90.3%;top:5.2%">2</span>
+      <span class="pin" style="left:98%;top:5.2%">3</span>
+      <span class="pin" style="left:93%;top:24.8%">4</span>
+    </div>
+    <figcaption>The Products page (shown before any product has been added).</figcaption>
+  </figure>
+  <h3>Find a product</h3>
+  <ol>
+    <li>Type part of the name in <b class="ui">Search…</b> <span class="n">1</span>, or choose a category, an availability, or a published status from the drop-downs beside it.</li>
+    <li>Click <b class="ui">Filter</b>. The list shows only matching products.</li>
+  </ol>
+  <h3>Show or hide a product on the website</h3>
+  <p>In the <b>Actions</b> column <span class="n">4</span> of a product row, click <b class="ui">Publish</b> to show it to customers or <b class="ui">Unpublish</b> to hide it. This works immediately and you do not need to open the product.</p>
+  <h3>Delete a product</h3>
+  <ol>
+    <li>Click <b class="ui">Delete</b> in the product’s row and confirm.</li>
+    <li>The product is hidden from the website and moved to the Trash. A message with an <b class="ui">Undo</b> button appears for a few seconds.</li>
+  </ol>
+  <h3>Bring back a deleted product</h3>
+  <ol>
+    <li>Click <b class="ui">View Trash</b> <span class="n">2</span>.</li>
+    <li>Click <b class="ui">Restore</b> beside the product.</li>
+  </ol>
+  <p><span class="n">3</span> <b class="ui">+ Add Product</b> opens the form described in the next section.</p>
+</section>
+
+<!-- 5 -->
+<section>
+  <h1>5. How to add a product</h1>
+  <p class="lead">Click <b class="ui">Add Product</b> in the left menu. Fields marked with * are required.</p>
+  <figure>
+    <div class="shot"><img src="img/add-product-1.jpg" alt="Add Product form, top">
+      <span class="pin" style="left:12.6%;top:20.8%">1</span>
+      <span class="pin" style="left:12.6%;top:30.2%">2</span>
+      <span class="pin" style="left:56.2%;top:30.2%">3</span>
+      <span class="pin" style="left:12.6%;top:41.9%">4</span>
+      <span class="pin" style="left:56.2%;top:41.9%">5</span>
+      <span class="pin" style="left:12.6%;top:60.6%">6</span>
+      <span class="pin" style="left:12.6%;top:89.1%">7</span>
+    </div>
+    <figcaption>Add Product form, top half, filled with sample values.</figcaption>
+  </figure>
+  <ol>
+    <li><b class="ui">Name *</b> — the product name customers will see. Example: “DISCO DAD 321 Automatic Dicing Saw”.</li>
+    <li><b class="ui">Slug (automatic)</b> — the last part of the product’s web address. It is filled in for you from the name; you cannot type in it.</li>
+    <li><b class="ui">Reference code *</b> — your own unique code for the item. Example: “CLM-0001”.</li>
+    <li><b class="ui">Category</b> — pick the group this product belongs to. If none fits, create the category first (section 7).</li>
+    <li><b class="ui">Manufacturer</b>, <b class="ui">Model number</b>, <b class="ui">Part number</b> — optional, but they help customers find the product.</li>
+    <li><b class="ui">Short description</b> — one line shown on product cards (up to 300 characters). <b class="ui">Full description</b> — the detailed text on the product page (up to 10,000 characters). The counter beside each label shows how many characters you have used.</li>
+    <li><b class="ui">Condition</b> and <b class="ui">Availability</b> — choose from the lists. See the meanings in section 13.</li>
+  </ol>
+  <p>Scroll down to finish the form:</p>
+  <figure>
+    <div class="shot"><img src="img/add-product-2.jpg" alt="Add Product form, bottom">
+      <span class="pin" style="left:12.6%;top:57%">8</span>
+      <span class="pin" style="left:12.6%;top:67%">9</span>
+      <span class="pin" style="left:12.6%;top:77%">10</span>
+      <span class="pin" style="left:12.6%;top:85.3%">11</span>
+      <span class="pin" style="left:23.5%;top:91.8%">12</span>
+    </div>
+    <figcaption>Add Product form, bottom half.</figcaption>
+  </figure>
+  <ol start="8">
+    <li><b class="ui">Datasheet / document URL</b> — optional. Paste a web link to a datasheet if you have one.</li>
+    <li><b class="ui">Specifications</b> — click <b class="ui">+ Add specification</b>, then type a name on the left (for example “Wafer size”) and its value on the right (“Up to 6 inches”). Repeat for more rows, up to 50. Click <b class="ui">×</b> to remove a row.</li>
+    <li><b class="ui">Published</b> — tick to show the product on the website. <b class="ui">Featured</b> — tick to highlight it on the homepage.</li>
+    <li><b class="ui">Images</b> — click <b class="ui">Choose Files</b> and select up to 5 photos (JPEG, PNG, WebP or AVIF, at most 5 MB each).</li>
+    <li>Click <b class="ui">Create Product</b>. You return to the product list with a success message.</li>
+  </ol>
+  <div class="tip"><b>Tips.</b> Leave <b>Published</b> unticked until the product has a photo and description, then publish it from the product list. If you leave the form with unsaved changes, the browser asks you to confirm first.</div>
+</section>
+
+<!-- 6 -->
+<section>
+  <h1>6. How to edit a product</h1>
+  <ol>
+    <li>Click <b class="ui">Products</b> in the left menu.</li>
+    <li>Find the product using the search box or filters (section 4).</li>
+    <li>Click <b class="ui">Edit</b> in that product’s row. The same form as Add Product opens, already filled in.</li>
+    <li>Change whatever you need.</li>
+    <li>To add photos, use <b class="ui">Choose Files</b>. To remove a photo, tick the delete box on that photo.</li>
+    <li>Click <b class="ui">Save Changes</b>.</li>
+  </ol>
+  <div class="warn"><b>Renaming changes the web address.</b> The slug is rebuilt from the name, so if you rename a product, its old link stops working. Avoid renaming products whose links you have already shared with customers.</div>
+  <p>The Add Product screenshots in section 5 show the same fields you see when editing.</p>
+</section>
+
+<!-- 7 -->
+<section>
+  <h1>7. Categories</h1>
+  <p class="lead">Categories are the product groups customers use to browse. Click <b class="ui">Categories</b> in the left menu.</p>
+  <figure>
+    <div class="shot"><img src="img/categories.jpg" alt="Categories list">
+      <span class="pin" style="left:21%;top:17.3%">1</span>
+      <span class="pin" style="left:88%;top:23.5%">2</span>
+      <span class="pin" style="left:91.8%;top:23.5%">3</span>
+      <span class="pin" style="left:95.8%;top:23.5%">4</span>
+    </div>
+    <figcaption>The Categories page. Each card shows the name, status, web address, order and product count.</figcaption>
+  </figure>
+  <h3>Create a category</h3>
+  <ol>
+    <li>Click <b class="ui">+ New Category</b> <span class="n">1</span>. A form opens at the top of the page.</li>
+  </ol>
+  <figure>
+    <div class="shot"><img src="img/category-new.jpg" alt="New category form">
+      <span class="pin" style="left:12.6%;top:23.6%">2</span>
+      <span class="pin" style="left:12.6%;top:35.5%">3</span>
+      <span class="pin" style="left:12.6%;top:46.6%">4</span>
+      <span class="pin" style="left:61.5%;top:46.6%">5</span>
+      <span class="pin" style="left:12.6%;top:52.1%">6</span>
+    </div>
+    <figcaption>New category form with sample values.</figcaption>
+  </figure>
+  <ol start="2">
+    <li>Type the <b class="ui">Name *</b>. The slug beside it is created automatically.</li>
+    <li>Type a short <b class="ui">Description</b> (optional).</li>
+    <li>Set the <b class="ui">Sort order</b>. Lower numbers appear first.</li>
+    <li>Keep <b class="ui">Active</b> ticked to show the category on the website.</li>
+    <li>Click <b class="ui">Create</b>, or <b class="ui">Cancel</b> to close without saving.</li>
+  </ol>
+  <h3>Change, hide or delete a category</h3>
+  <ul>
+    <li><span class="n">2</span> <b class="ui">Edit</b> — change the name, description or order, then click <b class="ui">Save</b>.</li>
+    <li><span class="n">3</span> <b class="ui">Deactivate</b> — hides the category from the website but keeps its products. Click <b class="ui">Activate</b> to show it again.</li>
+    <li><span class="n">4</span> <b class="ui">Delete</b> — removes the category permanently. This only works when the category has 0 products.</li>
+  </ul>
+  <div class="warn"><b>Do not rename the five main categories</b> (Equipment, Spare Parts, Manufacturing Consumables, ESD Materials, Office Supplies). Their web addresses are used in public links, and renaming them breaks those links.</div>
+</section>
+
+<!-- 8 -->
+<section>
+  <h1>8. Board repairs</h1>
+  <p class="lead">This list feeds the Board Repair page on the website. Click <b class="ui">Board Repairs</b> in the left menu.</p>
+  <figure>
+    <div class="shot"><img src="img/repairs.jpg" alt="Board repairs list">
+      <span class="pin" style="left:12.6%;top:17.2%">1</span>
+      <span class="pin" style="left:91.8%;top:9.5%">2</span>
+      <span class="pin" style="left:80.6%;top:29.5%">3</span>
+      <span class="pin" style="left:78.5%;top:24.7%">4</span>
+    </div>
+    <figcaption>The Board Repairs list.</figcaption>
+  </figure>
+  <ul>
+    <li><span class="n">1</span> Search by board, model or problem, or pick a station, then click <b class="ui">Filter</b>.</li>
+    <li><span class="n">2</span> <b class="ui">+ Add Record</b> opens a blank form.</li>
+    <li><span class="n">3</span> <b class="ui">Edit</b> and <b class="ui">Delete</b> act on that row.</li>
+    <li><span class="n">4</span> <b>Shown</b> says whether the record is visible on the website (Yes or No).</li>
+  </ul>
+  <h3>Add a repair record</h3>
+  <figure>
+    <div class="shot"><img src="img/repair-new.jpg" alt="Add repair record form">
+      <span class="pin" style="left:12.6%;top:21.6%">1</span>
+      <span class="pin" style="left:12.6%;top:31%">2</span>
+      <span class="pin" style="left:12.6%;top:41.3%">3</span>
+      <span class="pin" style="left:12.6%;top:52.4%">4</span>
+      <span class="pin" style="left:12.6%;top:61.7%">5</span>
+      <span class="pin" style="left:12.6%;top:69.3%">6</span>
+      <span class="pin" style="left:12.6%;top:74.7%">7</span>
+    </div>
+    <figcaption>Add Repair Record form with sample values.</figcaption>
+  </figure>
+  <ol>
+    <li><b class="ui">Station / Process</b> (for example WIREBOND) and <b class="ui">Equipment / Model Type</b> (for example SHINKAWA). The station field suggests names you have used before.</li>
+    <li><b class="ui">Board Description</b> — the board’s name, for example “Pack Driver D2590”.</li>
+    <li><b class="ui">Problem</b> — what was wrong with the board.</li>
+    <li><b class="ui">Repair Rate (%)</b> — a number from 0 to 100. <b class="ui">Sort Order</b> — lower numbers appear first.</li>
+    <li><b class="ui">Photo (optional)</b> — click <b class="ui">Choose File</b> to add a photo of the board.</li>
+    <li><b class="ui">Show on website</b> — keep ticked to display the record publicly.</li>
+    <li>Click <b class="ui">Add Record</b>, or <b class="ui">Cancel</b> to go back without saving.</li>
+  </ol>
+  <h3>Edit or delete a repair record</h3>
+  <figure>
+    <div class="shot"><img src="img/repair-edit.jpg" alt="Edit repair record form">
+      <span class="pin" style="left:28%;top:72%">1</span>
+      <span class="pin" style="left:12.6%;top:85%">2</span>
+    </div>
+    <figcaption>Editing an existing record.</figcaption>
+  </figure>
+  <ul>
+    <li>Click <b class="ui">Edit</b> on a row, change the fields, then click <b class="ui">Save Changes</b> <span class="n">2</span>.</li>
+    <li>To replace the photo, choose a new file. To remove it, tick <b class="ui">Remove photo</b> <span class="n">1</span>. Leave the file box empty to keep the current photo.</li>
+    <li>Click <b class="ui">Delete</b> on a row and confirm to remove a record.</li>
+  </ul>
+  <div class="warn"><b>Deleting a repair record is permanent.</b> There is no Trash for repair records.</div>
+</section>
+
+<!-- 9 -->
+<section>
+  <h1>9. Website content</h1>
+  <p class="lead">Here you change the text on the public pages: homepage, About, Services, Equipment, Brands, Contact and the footer. Click <b class="ui">Website Content</b> in the left menu.</p>
+  <figure>
+    <div class="shot"><img src="img/content.jpg" alt="Website content page">
+      <span class="pin" style="left:12.6%;top:19.6%">1</span>
+      <span class="pin" style="left:12.6%;top:39%">2</span>
+      <span class="pin" style="left:19%;top:44.1%">3</span>
+      <span class="pin" style="left:93.3%;top:29.9%">4</span>
+    </div>
+    <figcaption>Website Content, Company &amp; Contact tab.</figcaption>
+  </figure>
+  <ol>
+    <li>Pick a tab <span class="n">1</span>. The number beside each tab is how many items it holds.</li>
+    <li>Click inside a box <span class="n">2</span> and edit the text. An “Unsaved” label appears while you have changes.</li>
+    <li>Click that item’s <b class="ui">Save</b> button <span class="n">3</span>. Each item is saved separately.</li>
+    <li>The <b>LIVE</b> label <span class="n">4</span> means the item is currently shown on the website.</li>
+  </ol>
+  <table>
+    <tr><th style="width:30%">Tab</th><th>What it contains</th></tr>
+    <tr><td>Company &amp; Contact</td><td>Company name, tagline, address, phones, email, mission, vision, footer text.</td></tr>
+    <tr><td>Homepage</td><td>The large heading area, company profile, capability cards and other homepage text.</td></tr>
+    <tr><td>About page</td><td>Heading, introduction and registration details.</td></tr>
+    <tr><td>Services</td><td>Heading text and the list of service categories.</td></tr>
+    <tr><td>Equipment</td><td>Heading text and the equipment groups with their models.</td></tr>
+    <tr><td>Brands</td><td>Text for the Brands page.</td></tr>
+    <tr><td>Contact &amp; Board Repair</td><td>Titles and introduction text for those two pages.</td></tr>
+  </table>
+  <h3>Lists and cards</h3>
+  <ul>
+    <li><b>Lists</b> (phones, bullet points): type one item per line.</li>
+    <li><b>Cards</b> (title and description pairs): use <b class="ui">+ Add card</b> or <b class="ui">Remove</b>, then click <b class="ui">Save cards</b>.</li>
+    <li><b>Service categories and equipment groups:</b> click one to open it, edit it, then click <b class="ui">Save services</b> or <b class="ui">Save equipment</b>.</li>
+  </ul>
+  <div class="warn"><b>Saving updates the public website immediately.</b> Read your text once more before clicking Save.</div>
+</section>
+
+<!-- 10 -->
+<section>
+  <h1>10. Customer inquiries</h1>
+  <p class="lead">Messages sent from the website’s contact and product inquiry forms arrive here. Click <b class="ui">Inquiries</b> in the left menu.</p>
+  <figure>
+    <div class="shot"><img src="img/inquiries.jpg" alt="Inquiries page">
+      <span class="pin" style="left:12.6%;top:14%">1</span>
+      <span class="pin" style="left:81.5%;top:19.8%">2</span>
+    </div>
+    <figcaption>The Inquiries page (shown with no inquiries yet).</figcaption>
+  </figure>
+  <ol>
+    <li>Use the tabs <span class="n">1</span> to show <b class="ui">All</b>, <b class="ui">New</b>, <b class="ui">Contacted</b> or <b class="ui">Completed</b> inquiries. The number in brackets is the count.</li>
+    <li>Each row shows who sent it (<b>From</b>), the <b>Product</b> they asked about, their <b>Message</b>, and when it was <b>Received</b>. “General inquiry” means no specific product.</li>
+    <li>After you reply to the customer by email or phone, change the <b>Status</b> <span class="n">2</span> drop-down on that row to <b>Contacted</b>.</li>
+    <li>When the matter is closed, change it to <b>Completed</b>.</li>
+  </ol>
+  <table>
+    <tr><th style="width:22%">Status</th><th>Meaning</th></tr>
+    <tr><td>New</td><td>Nobody has replied yet.</td></tr>
+    <tr><td>Contacted</td><td>You have replied to the customer.</td></tr>
+    <tr><td>Completed</td><td>The inquiry is finished.</td></tr>
+  </table>
+  <div class="tip"><b>Tip.</b> The admin does not send replies for you. Reply from your own email or phone, then update the status so other admins know it is handled.</div>
+</section>
+
+<!-- 11 -->
+<section>
+  <h1>11. Admin users</h1>
+  <p class="lead">Click <b class="ui">Users</b> in the left menu to manage who can sign in to the admin.</p>
+  <figure>
+    <div class="shot"><img src="img/users.jpg" alt="Manage Users page">
+      <span class="pin" style="left:12.6%;top:33%">1</span>
+      <span class="pin" style="left:52.9%;top:33%">2</span>
+      <span class="pin" style="left:91%;top:33%">3</span>
+      <span class="pin" style="left:85%;top:49%">4</span>
+      <span class="pin" style="left:85%;top:70.3%">5</span>
+    </div>
+    <figcaption>The Manage Users page.</figcaption>
+  </figure>
+  <h3>Invite a new admin</h3>
+  <ol>
+    <li>Type the person’s <b class="ui">Email *</b>.</li>
+    <li>Type their <b class="ui">Name</b> (optional).</li>
+    <li>Click <b class="ui">Send Invite</b>. They receive an email with a link that is valid for 24 hours, and they set their own password. You never see their password.</li>
+  </ol>
+  <p>After sending, the button shows a short wait before you can send another invite.</p>
+  <h3>Manage existing admins</h3>
+  <p>Each row has three buttons <span class="n">4</span>:</p>
+  <ul>
+    <li><b class="ui">Resend</b> — sends the invite email again, for example if the first link expired.</li>
+    <li><b class="ui">Disable</b> — blocks that person from signing in and signs them out, but keeps their record. Click <b class="ui">Enable</b> to let them back in.</li>
+    <li><b class="ui">Remove</b> — deletes the user, their password and their sessions. They need a new invite to return.</li>
+  </ul>
+  <table>
+    <tr><th style="width:22%">Status</th><th>Meaning</th></tr>
+    <tr><td>Pending</td><td>Invited but has not set a password yet.</td></tr>
+    <tr><td>Active</td><td>Can sign in.</td></tr>
+    <tr><td>Disabled</td><td>Cannot sign in until enabled again.</td></tr>
+  </table>
+  <h3>Protected accounts</h3>
+  <ul>
+    <li><span class="n">5</span> The <b>SUPERADMIN</b> account cannot be disabled or removed by anyone. Its <b class="ui">Disable</b> and <b class="ui">Remove</b> buttons are greyed out.</li>
+    <li>You cannot disable or remove your own account (the row marked “(you)”).</li>
+    <li>The last active admin cannot be disabled or removed, so the site is never left without an admin.</li>
+  </ul>
+</section>
+
+<!-- 12 -->
+<section>
+  <h1>12. Storage</h1>
+  <p class="lead">Click <b class="ui">Storage</b> in the left menu to see how much data the website is using.</p>
+  <figure>
+    <div class="shot"><img src="img/storage.jpg" alt="Storage dashboard">
+      <span class="pin" style="left:12.6%;top:17.5%">1</span>
+      <span class="pin" style="left:12.6%;top:37%">2</span>
+      <span class="pin" style="left:41.6%;top:93.7%">3</span>
+    </div>
+    <figcaption>The Storage Dashboard.</figcaption>
+  </figure>
+  <ul>
+    <li><span class="n">1</span> <b>Summary cards:</b> database size, size of uploaded images, total products and total inquiries.</li>
+    <li><span class="n">2</span> <b>Database Tables:</b> how many records each part of the site holds.</li>
+    <li><span class="n">3</span> <b>Inquiry Storage Management</b> (scroll down): clears out old <b>Completed</b> inquiries to free space.</li>
+  </ul>
+  <h3>Clearing old inquiries</h3>
+  <p>There are two options, and both only affect inquiries marked Completed that are older than the number of days shown:</p>
+  <ul>
+    <li><b>Export then delete</b> — downloads the inquiries to a file on your computer first, then deletes them from the website. Keep the file for your records.</li>
+    <li><b>Delete without backup</b> — deletes them with no copy.</li>
+  </ul>
+  <div class="warn"><b>Deleting inquiries cannot be undone.</b> Prefer the export option, and check with a manager before clearing anything.</div>
+</section>
+
+<!-- 13 -->
+<section>
+  <h1>13. Quick reference and common problems</h1>
+  <h2>Product condition</h2>
+  <table>
+    <tr><th style="width:26%">Value</th><th>Meaning</th></tr>
+    <tr><td>NEW</td><td>Brand new, unused.</td></tr>
+    <tr><td>USED</td><td>Previously used.</td></tr>
+    <tr><td>REFURBISHED</td><td>Restored to working condition.</td></tr>
+    <tr><td>SURPLUS</td><td>Excess stock.</td></tr>
+    <tr><td>FOR_PARTS</td><td>Sold for parts only.</td></tr>
+  </table>
+  <h2>Product availability</h2>
+  <table>
+    <tr><th style="width:26%">Value</th><th>Meaning</th></tr>
+    <tr><td>IN_STOCK</td><td>Available for inquiry.</td></tr>
+    <tr><td>LOW_STOCK</td><td>Limited availability.</td></tr>
+    <tr><td>RESERVED</td><td>Held for a customer.</td></tr>
+    <tr><td>SOLD</td><td>No longer available.</td></tr>
+    <tr><td>UNAVAILABLE</td><td>Not currently offered.</td></tr>
+  </table>
+  <h2>Image rules</h2>
+  <ul>
+    <li>Formats: JPEG, PNG, WebP or AVIF.</li>
+    <li>Size: at most 5 MB per image.</li>
+    <li>Products: up to 5 images each. Board repairs: one photo each.</li>
+    <li>Images are compressed automatically after upload.</li>
+  </ul>
+  <h2>Common problems</h2>
+  <table>
+    <tr><th style="width:38%">Problem</th><th>What to do</th></tr>
+    <tr><td>I cannot sign in.</td><td>Check you are on clm-electronics.com/login. Use <b>Forgot password?</b>. If your account is disabled, ask another admin to enable it.</td></tr>
+    <tr><td>My invite link does not work.</td><td>Invite links expire after 24 hours. Ask an admin to click <b>Resend</b> on your row in Users.</td></tr>
+    <tr><td>A product is not on the website.</td><td>Open Products and check the Published column. Click <b>Publish</b>. Also check that it is not in <b>View Trash</b>.</td></tr>
+    <tr><td>I deleted a product by mistake.</td><td>Products → <b>View Trash</b> → <b>Restore</b>.</td></tr>
+    <tr><td>I cannot delete a category.</td><td>It still has products. Move the products to another category, or click <b>Deactivate</b> instead.</td></tr>
+    <tr><td>An image will not upload.</td><td>Check the format and that it is under 5 MB. A product can have at most 5 images.</td></tr>
+    <tr><td>“Wait 60s” appears on Send Invite or Resend.</td><td>This is a safety limit. Wait for the countdown to finish, then try again.</td></tr>
+    <tr><td>My text change is not showing.</td><td>Make sure you clicked the <b>Save</b> button of that item, then refresh the public page.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
